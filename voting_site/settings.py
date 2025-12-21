@@ -57,7 +57,7 @@ ROOT_URLCONF = 'voting_site.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': ['simple_votings/templates'],
+        'DIRS': [BASE_DIR / 'templates'], # BASE_DIR = корневая папка проекта
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
