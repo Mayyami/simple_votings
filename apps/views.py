@@ -22,7 +22,7 @@ def login_view(request):
 def register_view(request): # Регистрация нового пользователя
     if request.method == 'POST': # Если форма отправлена
         form = UserCreationForm(request.POST) # Используем встроенную форму Django для регистрации
-        if form.is_valid(): # Если форма валидна
+        if form.is_valid(): # Если форма валидна 
             user = form.save() # Сохраняем нового пользователя
             auth_login(request, user) # Логиним нового пользователя
             return redirect('/') # Перенаправляем на главную страницу после успешной регистрации
