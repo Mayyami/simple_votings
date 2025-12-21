@@ -1,8 +1,9 @@
 from django.contrib import admin
 from django.urls import path
-from django.contrib.auth import views as auth_views
+from . import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('login/', auth_views.LoginView.as_view()),
+    path('login/', views.login_view, name='login'), # name это имя маршрута для использования в шаблонах
+    path('register/', views.register_view, name='register'),
+    path('logout/', views.logout_view, name='logout'),
 ]
