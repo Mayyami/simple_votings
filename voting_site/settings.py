@@ -26,7 +26,9 @@ SECRET_KEY = 'django-insecure-jj*#c)79=&mw*3lwbb13pz015vrf&90gsv&#$agf^b0l6czr7p
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
+LOGIN_URL = '/login'
 
 # Application definition
 
@@ -50,7 +52,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'be.urls'
+ROOT_URLCONF = 'voting_site.urls'
 
 TEMPLATES = [
     {
@@ -68,7 +70,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'be.wsgi.application'
+WSGI_APPLICATION = 'voting_site.wsgi.application'
 
 
 # Database
