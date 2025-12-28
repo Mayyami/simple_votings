@@ -29,3 +29,6 @@ def register_view(request): # Регистрация нового пользов
     else:
         form = UserCreationForm() # Создаем пустую форму для GET запроса для регистрации
     return render(request, 'registration/register.html', {'form': form}) # Рендерим шаблон с формой регистрации
+def votemake_view(request):
+    
+    return render(request, 'votemake.html')
