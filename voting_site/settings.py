@@ -26,7 +26,9 @@ SECRET_KEY = 'django-insecure-jj*#c)79=&mw*3lwbb13pz015vrf&90gsv&#$agf^b0l6czr7p
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
+LOGIN_URL = '/login'
 
 # Application definition
 
@@ -55,7 +57,7 @@ ROOT_URLCONF = 'voting_site.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': ['simple_votings/apps/templates/'],
+        'DIRS': [BASE_DIR / 'templates'], # BASE_DIR = корневая папка проекта
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -104,7 +106,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'ru' # Русский язык
 
 TIME_ZONE = 'UTC'
 
