@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Голосование</title>
+</head>
+<body>
+    <h1>{{ voting.title }}</h1>
+    <p>Автор: {{ voting.author_name }}</p>
+    <p>Дата создания: {{ voting.created_at }}</p>
+    <p>Участников: {{ voting.participants_count }}</p>
+
+    {% if voting.has_voted %}
+        <p>Вы уже проголосовали: {{ voting.user_vote }}</p>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            {% for option in voting.options %}
+                <input type="radio" name="answer" value="{{ option.text }}" id="option{{ option.id }}">
+                <label for="option{{ option.id }}">{{ option.text }} ({{ option.votes_count }} голосов)</label><br>
+            {% endfor %}
+            <button type="submit">Проголосовать</button>
+        </form>
+    {% endif %}
+
+    <a href="/">На главную</a>
+</body>
+</html>
