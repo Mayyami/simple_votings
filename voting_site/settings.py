@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     'apps',
 ]
 
+AUTH_USER_MODEL = 'apps.User' # Указываем кастомную модель пользователя
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

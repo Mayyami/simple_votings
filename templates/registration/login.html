@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <title>Авторизация</title>
@@ -7,9 +7,13 @@
 <body>
     <h1>Авторизация</h1>
     <hr>
+    {% if error %}
+        <p style="color: red;">{{ error }}</p> <!-- Отображение ошибки, если она есть -->
+    {% endif %}
     <form method="post">
         {% csrf_token %}
-        {{ form }} <!-- встроенная форма Django для авторизации -->
+        <label>Логин: <input type="text" name="username" required></label><br> <!-- Поле для ввода логина -->
+        <label>Пароль: <input type="password" name="password" required></label><br> <!-- Поле для ввода пароля -->
         <input type="submit" value="Войти">
     </form>
 </body>
