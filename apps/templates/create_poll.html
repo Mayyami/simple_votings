@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать опрос</title>
+</head>
+<body>
+    <h1>Создать новый опрос</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="question">Вопрос:</label>
+        <input type="text" name="question" id="question" required><br><br>
+
+        <div id="choices-container">
+            <label>Варианты ответа:</label><br>
+            <input type="text" name="choices" required><br>
+            <input type="text" name="choices" required><br>
+        </div>
+        <button type="button" onclick="addChoice()">Добавить ещё вариант</button><br><br>
+
+        <button type="submit">Создать опрос</button>
+    </form>
+
+    <script>
+        function addChoice() { <!-- Функция для добавления нового поля варианта ответа -->
+            const container = document.getElementById('choices-container'); <!-- Получаем контейнер для вариантов ответа -->
+            const input = document.createElement('input'); <!-- Создаем новое текстовое поле -->
+            input.type = 'text';    <!-- Устанавливаем тип поля -->
+            input.name = 'choices'; <!-- Устанавливаем имя поля -->
+            container.appendChild(input);   <!-- Добавляем новое поле в контейнер -->
+            container.appendChild(document.createElement('br'));    <!-- Добавляем перенос строки -->
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пожаловаться</title>
+</head>
+<body>
+    <h1>Создать новую жалобу</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="title">Заголовок жалобы:</label>
+        <input type="text" name="title" id="title" required><br><br>
+        <label for="description">Описание жалобы:</label>
+        <textarea name="description" id="description" required></textarea><br><br>
+        <button type="submit">Создать жалобу</button>
+    </form>
+</body>
+</html>
