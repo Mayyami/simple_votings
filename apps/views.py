@@ -29,3 +29,40 @@ def register_view(request): # Регистрация нового пользов
     else:
         form = UserCreationForm() # Создаем пустую форму для GET запроса для регистрации
     return render(request, 'registration/register.html', {'form': form}) # Рендерим шаблон с формой регистрации
+
+
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_http_methods
+from .models import Poll, PollVote
+
+
+@login_required
+@require_http_methods(["GET"])
+def voting_list(request):
+    polls = Poll.objects.all()
+
+    return render(request, 'voting_list.html', {
+        'polls': polls
+    })
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def poll_detail(request, poll_id):
+    poll = get_object_or_404(Poll, id=poll_id)
+
+    if request.method == "POST":
+        answer = request.POST.get('answer')
+
+        PollVote.objects.create(
+            poll=poll,
+            user=request.user,
+            answer=True if answer == 'yes' else False
+        )
+
+        return redirect('voting_list')
+
+    return render(request, 'poll_detail.html', {
+        'poll': poll
+    })
