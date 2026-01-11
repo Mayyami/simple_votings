@@ -129,3 +129,12 @@ def complaint_list(request):
     return render(request, 'complaint_list.html', {'complaints': complaints})
 def main(request):
     return render(request, "index.html")
+
+
+@login_required
+def voting_list(request):
+    all_objects = PollVote.objects.all()
+    context = {
+        'Polls': all_objects
+    }
+    return render(request, 'voting_list.html', context)
