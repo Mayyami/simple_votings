@@ -11,5 +11,6 @@ urlpatterns = [
     path('vote-details/<int:poll_id>/', views.voting_page, name='vote-details'),
     path('complaint/', views.complaint, name="complaint"),
     path('complaint-list/', views.complaint_list, name="complaint_list"),
+    path('voting-list/', views.voting_list, name="voting_list"),
     path('', views.main)
 ]
