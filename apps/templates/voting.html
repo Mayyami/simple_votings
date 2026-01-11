@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Голосования - VotePlatform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Плавающие частицы -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Навигация -->
+    <div class="nav-container">
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="index.html">Главная</a></li>
+            <li class="nav-item"><a href="profile.html">мой профиль</a></li>
+            <li class="nav-item"><a href="profile.html#create">создать голосование</a></li>
+            <li class="nav-item"><a href="complaint.html">оставить жалобу</a></li>
+            <li class="nav-item"><a href="complaints-list.html">список жалоб</a></li>
+            <li class="nav-item"><a href="voting.html" class="active">голосования</a></li>
+        </ul>
+    </div>
+    
+
+    <!-- Основной контент -->
+    <div class="content-section">
+        <h1 class="page-title">ГОЛОСОВАНИЯ</h1>
+        
+        <div class="content-box">
+            <h2 class="subtitle">доступные голосования</h2>
+            
+            <!-- Добавляем ID голосования в data-id -->
+            <div class="list-item" onclick="goToVote(1)">
+                <h3>Выбор старосты класса 10-А</h3>
+                <p>До: 25.12.2025 | Участников: 24</p>
+                <span class="vote-status">Не голосовал</span>
+            </div>
+            
+            <div class="list-item" onclick="goToVote(2)">
+                <h3>Где провести выпускной?</h3>
+                <p>До: 30.12.2025 | Участников: 56</p>
+                <span class="vote-status">Не голосовал</span>
+            </div>
+            
+            <div class="list-item" onclick="goToVote(3)">
+                <h3>Выбор темы для школьного проекта</h3>
+                <p>До: 20.12.2025 | Участников: 32</p>
+                <span class="vote-status">Не голосовал</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Футер -->
+    <div class="footer">
+        <p>© 2025 Голосования. Система багованых голосований.</p>
+        <p style="margin-top: 10px; font-size: 14px;">
+            <i class="fas fa-shield-alt"></i> Ваши данные защищены
+        </p>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Функция для перехода на страницу голосования
+        function goToVote(voteId) {
+            // Сохраняем ID голосования в sessionStorage или передаем через URL
+            sessionStorage.setItem('currentVoteId', voteId);
+            
+            // Получаем заголовок голосования (для примера - можно доработать)
+            const voteTitle = document.querySelector(`.list-item:nth-child(${voteId + 2}) h3`).textContent;
+            sessionStorage.setItem('currentVoteTitle', voteTitle);
+            
+            // Переход на страницу голосования
+            window.location.href = `vote-details.html?id=${voteId}`;
+        }
+        
+        // Проверяем, есть ли сохраненные голоса
+        document.addEventListener('DOMContentLoaded', function() {
+            const votedItems = JSON.parse(localStorage.getItem('votedItems') || '[]');
+            
+            document.querySelectorAll('.list-item').forEach((item, index) => {
+                if (votedItems.includes(index + 1)) {
+                    const status = item.querySelector('.vote-status');
+                    if (status) {
+                        status.textContent = 'Уже голосовал';
+                        status.style.color = '#4CAF50';
+                        item.style.opacity = '0.8';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

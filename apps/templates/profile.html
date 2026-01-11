@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль - VotePlatform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Плавающие частицы -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Навигация -->
+    <div class="nav-container">
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="index.html">Главная</a></li>
+            <li class="nav-item"><a href="profile.html" class="active">мой профиль</a></li>
+            <li class="nav-item"><a href="#create">создать голосование</a></li>
+            <li class="nav-item"><a href="complaint.html">оставить жалобу</a></li>
+            <li class="nav-item"><a href="complaints-list.html">список жалоб</a></li>
+            <li class="nav-item"><a href="voting.html">голосования</a></li>
+        </ul>
+    </div>
+    
+    <!-- Основной контент -->
+    <div class="content-section">
+        <h1 class="page-title">ПРОФИЛЬ</h1>
+        
+        <div class="content-box">
+            <h2 class="subtitle" style="text-align: center; border: none;">выбор за тобой</h2>
+            <div class="divider"></div>
+            
+            <h3 class="subtitle" style="text-align: center; border: none;">Добро пожаловать в панель регистрации</h3>
+            
+            <div class="form-group">
+                <label class="form-label">введите логин</label>
+                <input type="text" class="form-input" placeholder="Ваш логин" id="login">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">введите пароль</label>
+                <input type="password" class="form-input" placeholder="Ваш пароль" id="password">
+            </div>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-primary" onclick="register()">ВОЙТИ</button>
+                <div style="text-align: center; width: 100%; margin: 20px 0; color: var(--gray);">или</div>
+                <button class="btn btn-secondary" onclick="login()">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+            </div>
+            
+            <p style="text-align: center; margin-top: 20px; color: var(--gray);">
+                <i class="fas fa-info-circle"></i> если у вас есть аккаунт
+            </p>
+        </div>
+    </div>
+        
+        <div class="divider"></div>
+        
+        <div class="content-box" id="create">
+            <h2 class="subtitle">создать голосование</h2>
+            <div class="form-group">
+                <label class="form-label">Название голосования</label>
+                <input type="text" class="form-input" placeholder="Введите название">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Описание</label>
+                <textarea class="form-input" rows="4" placeholder="Опишите тему голосования"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="createVoting()">Создать голосование</button>
+        </div>
+    </div>
+    
+    <!-- Футер -->
+    <div class="footer">
+        <p>© 2025 Голосования. Система багованых голосований.</p>
+        <p style="margin-top: 10px; font-size: 14px;">
+            <i class="fas fa-shield-alt"></i> Ваши данные защищены
+        </p>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        function createVoting() {
+            alert('Голосование создано!');
+        }
+    </script>
+</body>
+</html>
