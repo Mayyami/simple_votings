@@ -59,7 +59,6 @@ class Poll(models.Model):
             parts = self.question.split('?', 1)
             return parts[0].strip(), [choice.strip() for choice in parts[1].split(';') if choice.strip()]
         else:
-            # For old polls, default to Да/Нет
             return self.question, ["Да", "Нет"]
 
     def get_choices_list(self):
@@ -139,7 +138,6 @@ class Complaints(models.Model):
     class Meta:
         verbose_name = 'Жалоба'
         verbose_name_plural = 'Жалобы'
-        ordering = ['-created_at']
 
     def __str__(self):
         return f"{self.title} ({self.user.login})"

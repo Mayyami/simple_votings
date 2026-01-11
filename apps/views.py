@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout, login as auth_login, authenticate
 from django.views.decorators.http import require_http_methods
-from .models import Poll, PollVote, User
+from .models import Poll, PollVote, User, Complaints
 
 
 def logout_view(request):
@@ -102,7 +102,7 @@ def create_poll(request):
             choices_str = ";".join(choices)
             full_question = f"{question}?{choices_str}"
             Poll.objects.create(question=full_question, created_by=request.user)
-            return redirect("/")  # Redirect to home or poll list
+            return redirect("/")
 
     return render(request, "create_poll.html")
 
@@ -110,3 +110,20 @@ def create_poll(request):
 def votemake_view(request):
 
     return render(request, 'votemake.html')
+
+@login_required
+def complaint(request):
+    if request.method == 'POST':
+        title = request.POST.get('title')
+        description = request.POST.get('description')
+        if title and description:
+            Complaints.objects.create(
+                user=request.user,
+                title=title,
+                description=description
+            )
+            return redirect('complaint_list')
+    return render(request, 'complaint.html')
+def complaint_list(request):
+    complaints = Complaints.objects.all()
+    return render(request, 'complaint_list.html', {'complaints': complaints})
