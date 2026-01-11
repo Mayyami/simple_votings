@@ -127,3 +127,5 @@ def complaint(request):
 def complaint_list(request):
     complaints = Complaints.objects.all()
     return render(request, 'complaint_list.html', {'complaints': complaints})
+def main(request):
+    return render(request, "index.html")
