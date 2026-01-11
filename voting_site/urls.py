@@ -8,8 +8,8 @@ urlpatterns = [
     path('register/', views.register_view, name='register'),
     path('logout/', views.logout_view, name='logout'),
     path('create-poll/', views.create_poll, name='create_poll'),
-    path('vote-details/<int:poll_id>/', views.voting_page, name='vote-details'),
+    path('vote-details/<int:poll_id>/', views.voting_page, name='vote'),
     path('complaint/', views.complaint, name="complaint"),
     path('complaint-list/', views.complaint_list, name="complaint_list"),
-    path('', views.main)
+    path('', views.main,name = '/')
 ]

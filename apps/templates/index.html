@@ -14,12 +14,12 @@
     <!-- Навигация -->
     <div class="nav-container">
         <ul class="nav-menu">
-            <li class="nav-item"><a href="index.html" class="active">Главная</a></li>
+            <li class="nav-item"><a href="{% url '/' %}" class="active">Главная</a></li>
             <li class="nav-item"><a href="profile.html">мой профиль</a></li>
-            <li class="nav-item"><a href="profile.html#create">создать голосование</a></li>
+            <li class="nav-item"><a href="{% url 'create_poll' %}">создать голосование</a></li>
             <li class="nav-item"><a href="complaint.html">оставить жалобу</a></li>
             <li class="nav-item"><a href="complaints-list.html">список жалоб</a></li>
-            <li class="nav-item"><a href="voting.html">голосования</a></li>
+            <li class="nav-item"><a href="{% url 'vote' 1 %}">голосования</a></li>
         </ul>
     </div>
     
