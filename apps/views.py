@@ -1,7 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout, login as auth_login, authenticate
-from django.views.decorators.http import require_http_methods
 from .models import Poll, PollVote, User, Complaints
 
 
@@ -96,7 +95,6 @@ def create_poll(request):
     if request.method == "POST":
         question = request.POST.get("question")
         choices = request.POST.getlist("choices")
-        # Filter out empty choices
         choices = [choice.strip() for choice in choices if choice.strip()]
         if question and len(choices) >= 2:
             choices_str = ";".join(choices)
@@ -106,10 +104,6 @@ def create_poll(request):
 
     return render(request, "create_poll.html")
 
-
-def votemake_view(request):
-
-    return render(request, 'votemake.html')
 
 @login_required
 def complaint(request):
@@ -124,16 +118,24 @@ def complaint(request):
             )
             return redirect('complaint_list')
     return render(request, 'complaint.html')
+
+
 def complaint_list(request):
     complaints = Complaints.objects.all()
     return render(request, 'complaint_list.html', {'complaints': complaints})
+
+
 def main(request):
     return render(request, "index.html")
 
 
+def profile(request):
+    return render(request, "profile.html")
+
+
 @login_required
 def voting_list(request):
-    all_objects = PollVote.objects.all()
+    all_objects = Poll.objects.all()
     context = {
         'Polls': all_objects
     }

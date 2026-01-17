@@ -1,20 +1,20 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Авторизация</title>
-</head>
-<body>
-    <h1>Авторизация</h1>
-    <hr>
-    {% if error %}
-        <p style="color: red;">{{ error }}</p> <!-- Отображение ошибки, если она есть -->
-    {% endif %}
-    <form method="post">
-        {% csrf_token %}
-        <label>Логин: <input type="text" name="username" required></label><br> <!-- Поле для ввода логина -->
-        <label>Пароль: <input type="password" name="password" required></label><br> <!-- Поле для ввода пароля -->
-        <input type="submit" value="Войти">
-    </form>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Авторизация - VotePlatform{% endblock %}
+
+{% block content %}
+    <div class="content-section">
+        <h1 class="page-title">Авторизация</h1>
+        <div class="content-box">
+            {% if error %}
+                <p style="color: red;">{{ error }}</p>
+            {% endif %}
+            <form method="post">
+                {% csrf_token %}
+                <label>Логин: <input type="text" name="username" required></label><br>
+                <label>Пароль: <input type="password" name="password" required></label><br>
+                <input type="submit" value="Войти">
+            </form>
+        </div>
+    </div>
+{% endblock %}

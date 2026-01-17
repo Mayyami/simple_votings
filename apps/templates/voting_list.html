@@ -1,14 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-    <ul>
-    {% for poll in Polls %}
-        <li>{{ poll.name }}</li>
-    {% endfor %}
-    </ul>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Список голосований - VotePlatform{% endblock %}
+
+{% block content %}
+    <div class="content-section">
+        <h1 class="page-title">ГОЛОСОВАНИЯ</h1>
+        <div class="content-box">
+            <h2 class="subtitle">доступные голосования</h2>
+            <ul>
+                {% for poll in Polls %}
+                    <li>
+                        <a href="{% url 'vote-details' poll.pk %}">{{ poll.question }}</a>
+                    </li>
+                {% empty %}
+                    <li>Пока нет доступных голосований.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}

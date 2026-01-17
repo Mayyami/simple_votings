@@ -1,32 +1,11 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Главная - VotePlatform</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <!-- Плавающие частицы -->
-    <div class="particles" id="particles"></div>
-    
-    <!-- Навигация -->
-    <div class="nav-container">
-        <ul class="nav-menu">
-            <li class="nav-item"><a href="index.html" class="active">Главная</a></li>
-            <li class="nav-item"><a href="profile.html">мой профиль</a></li>
-            <li class="nav-item"><a href="profile.html#create">создать голосование</a></li>
-            <li class="nav-item"><a href="complaint.html">оставить жалобу</a></li>
-            <li class="nav-item"><a href="complaints-list.html">список жалоб</a></li>
-            <li class="nav-item"><a href="voting.html">голосования</a></li>
-        </ul>
-    </div>
-    
-    <!-- Основной контент -->
+{% extends "base.html" %}
+
+{% block title %}Главная - Simple Votings{% endblock %}
+
+{% block content %}
     <div class="content-section">
         <h1 class="page-title">Добро пожаловать в систему голосований</h1>
-        
+
         <div class="content-box">
             <h2 class="subtitle">О нашем сервисе</h2>
             <p>Наш сервис создан для удобного решения бытовых вопросов с помощью цифрового голосования.</p>
@@ -37,17 +16,4 @@
             <p><strong>Присоединяйтесь, чтобы сделать принятие общих решений лёгким и демократичным!</strong></p>
         </div>
     </div>
-    
-    
-
-    <!-- Футер -->
-    <div class="footer">
-        <p>© 2025 Голосования. Система багованых голосований.</p>
-        <p style="margin-top: 10px; font-size: 14px;">
-            <i class="fas fa-shield-alt"></i> Ваши данные защищены
-        </p>
-    </div>
-    
-    <script src="script.js"></script>
-</body>
-</html>
+{% endblock %}

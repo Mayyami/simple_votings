@@ -1,27 +1,12 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Список жалоб</title>
-</head>
-<body>
-    <h1>Список жалоб:</h1>
-    {% for complaint in complaints %}
-        <div>
-            <h3>{{ complaint.title }}</h3>
-            <p><strong>Пользователь:</strong> {{ complaint.user.login }}</p>
-            <p><strong>Описание:</strong> {{ complaint.description }}</p>
-            <p><strong>Дата создания:</strong> {{ complaint.created_at }}</p>
-            {% if complaint.is_resolved %}
-                <p><strong>Статус:</strong> Решена</p>
-            {% else %}
-                <p><strong>Статус:</strong> Не решена</p>
-            {% endif %}
+{% extends "base.html" %}
+
+{% block title %}Список жалоб - Simple Votings{% endblock %}
+
+{% block content %}
+    <div class="content-section">
+        <h1 class="page-title">Список жалоб</h1>
+        <div class="content-box">
+            <p>Страница списка жалоб.</p>
         </div>
-        <hr>
-    {% empty %}
-        <p>Жалоб пока нет.</p>
-    {% endfor %}
-</body>
-</html>
+    </div>
+{% endblock %}
