@@ -4,17 +4,19 @@
 
 {% block content %}
     <div class="content-section">
-        <h1 class="page-title">Создать новый опрос</h1>
+        <h1 class="page-title">Создать новое голосование</h1>
         <div class="content-box">
             <form method="post">
                 {% csrf_token %}
-                <label for="question">Вопрос:</label>
-                <input type="text" name="question" id="question" required><br><br>
+                <div class="form-group">
+                <label class="form-label">Название голосования</label>
+                <input type="text" class="form-input" name="question" placeholder="Введите название" required>
+                </div>
 
                 <div id="choices-container">
-                    <label>Варианты ответа:</label><br>
-                    <input type="text" name="choices" required><br>
-                    <input type="text" name="choices" required><br>
+                    <label class="form-label">Варианты ответа</label>
+                    <input type="text" class="form-label" name="choices" required><br>
+                    <input type="text" class="form-label" name="choices" required><br>
                 </div>
                 <button type="button" onclick="addChoice()">Добавить ещё вариант</button><br><br>
 
@@ -25,6 +27,7 @@
             </form>
         </div>
     </div>
+
 {% endblock %}
 
 {% block extra_scripts %}

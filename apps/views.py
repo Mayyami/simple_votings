@@ -76,8 +76,9 @@ def voting_page(request, poll_id): # Просмотр страницы голо�
     participants_count = PollVote.objects.filter(poll=poll).count()  # Общее количество участников голосования
 
     user_vote_choices = [c.text for c in user_vote.choices.all()] if user_vote else []
+    total_votes = sum(votes_counts.values())
 
-    context = { # Контекст для рендеринга шаблона
+    context = {
         "user_data": {
             "id": request.user.user_id,
             "username": request.user.login,
@@ -97,6 +98,16 @@ def voting_page(request, poll_id): # Просмотр страницы голо�
             ],
             "has_voted": bool(user_vote),
             "user_vote": user_vote_choices,
+            "total_votes": sum(votes_counts.values()),  # Добавляем общее количество голосов
+            "options_with_percentage": [
+                {
+                    "id": i+1, 
+                    "text": choice, 
+                    "votes_count": votes_counts[choice],
+                    "percentage": round((votes_counts[choice] / total_votes * 100) if total_votes > 0 else 0, 1)
+                }
+                for i, choice in enumerate(choices_list)
+            ]
         }
     }
 
