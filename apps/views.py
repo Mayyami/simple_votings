@@ -129,8 +129,19 @@ def main(request):
     return render(request, "index.html")
 
 
+@login_required
 def profile(request):
-    return render(request, "profile.html")
+    user = request.user
+    created_polls = Poll.objects.filter(created_by = user).count() #Считаем количество голосований, которые создал юзер
+    poll_votes = PollVote.objects.filter(User = user).count() #Считаем количесство голосований, в которых юзер принимал участие
+    user_complaints = Complaints.objects.filter(User = user).count() #Считаем количество жалоб, которые юзер отправил
+    context = {
+        'user': user,
+        'created_polls': created_polls,
+        'poll_votes' : poll_votes,
+        'user_complaints' : user_complaints
+    }
+    return render(request, 'profile.html', context)
 
 
 @login_required
