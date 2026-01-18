@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout, login as auth_login, authenticate
-from .models import Poll, PollVote, User, Complaints
+from .models import Poll, PollVote, User, Complaints, Choice
 
 
 def logout_view(request):
@@ -46,24 +46,36 @@ def register_view(request):
 @login_required
 def voting_page(request, poll_id): # Просмотр страницы голосования
     poll = get_object_or_404(Poll, poll_id=poll_id) # Получаем опрос по его ID или возвращаем 404
- 
+
     try: # Пытаемся получить голос пользователя для данного опроса
         user_vote = PollVote.objects.get(user=request.user, poll=poll) # Если голос найден, сохраняем его
     except PollVote.DoesNotExist: # Если голос не найден
         user_vote = None # Устанавливаем user_vote в None
 
-    if request.method == "POST": # Если форма отправлена
-        answer = request.POST.get("answer") # Получаем ответ из формы
-        if answer in poll.get_choices_list() and not user_vote: # Проверяем, что ответ валиден и пользователь еще не голосовал
-            PollVote.objects.create(user=request.user, poll=poll, answer=answer) # Создаем новый голос
-            return redirect("vote-details", poll_id=poll_id) # Перенаправляем на страницу голосования
- 
-    question, choices_list = poll.get_question_and_choices() # Получаем вопрос и варианты ответов опроса
-    votes_counts = {} # Словарь для хранения количества голосов за каждый вариант ответа
-    for choice in choices_list: # Для каждого варианта ответа
-        votes_counts[choice] = PollVote.objects.filter(poll=poll, answer=choice).count() # Считаем количество голосов за этот вариант
+    if request.method == "POST" and not user_vote: # Если форма отправлена и пользователь еще не голосовал
+        if poll.is_multiple_choice:
+            selected_choices = request.POST.getlist("choices")
+            choice_objects = Choice.objects.filter(poll=poll, text__in=selected_choices)
+            if choice_objects.exists():
+                vote = PollVote.objects.create(user=request.user, poll=poll)
+                vote.choices.set(choice_objects)
+                return redirect("vote-details", poll_id=poll_id)
+        else:
+            answer = request.POST.get("answer")
+            choice_obj = Choice.objects.filter(poll=poll, text=answer).first()
+            if choice_obj:
+                vote = PollVote.objects.create(user=request.user, poll=poll)
+                vote.choices.add(choice_obj)
+                return redirect("vote-details", poll_id=poll_id)
 
-    participants_count = sum(votes_counts.values())  # Общее количество участников голосования
+    choices_list = poll.get_choices_list() # Получаем варианты ответов опроса
+    votes_counts = {} # Словарь для хранения количества голосов за каждый вариант ответа
+    for choice_text in choices_list: # Для каждого варианта ответа
+        votes_counts[choice_text] = PollVote.objects.filter(poll=poll, choices__text=choice_text).count() # Считаем количество голосов за этот вариант
+
+    participants_count = PollVote.objects.filter(poll=poll).count()  # Общее количество участников голосования
+
+    user_vote_choices = [c.text for c in user_vote.choices.all()] if user_vote else []
 
     context = { # Контекст для рендеринга шаблона
         "user_data": {
@@ -73,7 +85,8 @@ def voting_page(request, poll_id): # Просмотр страницы голо�
             "complaints_submitted": request.user.complaints.count(),
         },
         "voting": {
-            "title": question,
+            "title": poll.question,
+            "is_multiple_choice": poll.is_multiple_choice,
             "author_id": poll.created_by.user_id,
             "author_name": poll.created_by.login,
             "created_at": poll.created_at.date(),
@@ -83,7 +96,7 @@ def voting_page(request, poll_id): # Просмотр страницы голо�
                 for i, choice in enumerate(choices_list)
             ],
             "has_voted": bool(user_vote),
-            "user_vote": user_vote.answer if user_vote else None,
+            "user_vote": user_vote_choices,
         }
     }
 
@@ -96,10 +109,11 @@ def create_poll(request):
         question = request.POST.get("question")
         choices = request.POST.getlist("choices")
         choices = [choice.strip() for choice in choices if choice.strip()]
+        is_multiple_choice = request.POST.get("is_multiple_choice") == "on"
         if question and len(choices) >= 2:
-            choices_str = ";".join(choices)
-            full_question = f"{question}?{choices_str}"
-            Poll.objects.create(question=full_question, created_by=request.user)
+            poll = Poll.objects.create(question=question, is_multiple_choice=is_multiple_choice, created_by=request.user)
+            for choice_text in choices:
+                Choice.objects.create(poll=poll, text=choice_text)
             return redirect("/")
 
     return render(request, "create_poll.html")
@@ -126,7 +140,21 @@ def complaint_list(request):
 
 
 def main(request):
-    return render(request, "index.html")
+    polls = Poll.objects.all() #Получаем все голосования
+    poll_votes_count = {} #Создаём словарь, который будет хранить в себе голосование и связанное с ним количество голосований
+    for poll in polls:
+        total_votes = PollVote.objects.filter(poll=poll).count() #Подсчитываем общее количество голосов для голосования
+        poll_votes_count[poll] = total_votes #И добавляем это голосование вместе с общем количеством голосов
+    if poll_votes_count: #Проверяем не пуст ли словарь с голосованиями
+        max_poll = max(poll_votes_count, key=poll_votes_count.get) #Находим максимальное количество голосов и присваим переменной max_poll голосование связанное с этим количеством голосов
+    else:
+        max_poll = None #Если словарь пуст то max_poll ничему не равно
+    max_poll_id = Poll.poll_id.filter(poll = max_poll) #Находим id для голосования с максимальным количеством голосов
+    context = {
+        'max_poll_id' : max_poll_id,
+        'max_poll' : max_poll
+        }
+    return render(request, 'index.html', context)
 
 
 @login_required

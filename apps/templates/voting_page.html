@@ -11,12 +11,16 @@
             <p>Участников: {{ voting.participants_count }}</p>
 
             {% if voting.has_voted %}
-                <p>Вы уже проголосовали: {{ voting.user_vote }}</p>
+                <p>Вы уже проголосовали: {{ voting.user_vote|join:", " }}</p>
             {% else %}
                 <form method="post">
                     {% csrf_token %}
                     {% for option in voting.options %}
-                        <input type="radio" name="answer" value="{{ option.text }}" id="option{{ option.id }}">
+                        {% if voting.is_multiple_choice %}
+                            <input type="checkbox" name="choices" value="{{ option.text }}" id="option{{ option.id }}">
+                        {% else %}
+                            <input type="radio" name="answer" value="{{ option.text }}" id="option{{ option.id }}">
+                        {% endif %}
                         <label for="option{{ option.id }}">{{ option.text }} ({{ option.votes_count }} голосов)</label><br>
                     {% endfor %}
                     <button type="submit">Проголосовать</button>
