@@ -40,9 +40,21 @@ class User(AbstractBaseUser):
         return self.is_superuser
 
 
+class Choice(models.Model):
+    poll = models.ForeignKey(
+        'Poll',
+        on_delete=models.CASCADE,
+        related_name='choices'
+    )
+    text = models.CharField(max_length=200)
+
+    def __str__(self):
+        return self.text
+
+
 class Poll(models.Model):
     question = models.CharField(max_length=200)
-    choices = models.TextField(default='', blank=True)
+    is_multiple_choice = models.BooleanField(default=False)
     created_by = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
@@ -54,16 +66,8 @@ class Poll(models.Model):
     def __str__(self):
         return self.question
 
-    def get_question_and_choices(self):
-        if '?' in self.question:
-            parts = self.question.split('?', 1)
-            return parts[0].strip(), [choice.strip() for choice in parts[1].split(';') if choice.strip()]
-        else:
-            return self.question, ["Да", "Нет"]
-
     def get_choices_list(self):
-        _, choices = self.get_question_and_choices()
-        return choices
+        return [choice.text for choice in self.choices.all()]
 
 
 class PollVote(models.Model):
@@ -77,14 +81,15 @@ class PollVote(models.Model):
         on_delete=models.CASCADE,
         related_name='votes'
     )
-    answer = models.CharField(max_length=100)
+    choices = models.ManyToManyField(Choice, related_name='votes')
     voted_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         unique_together = ('user', 'poll')
 
     def __str__(self):
-        return f"{self.user.login} -> {self.poll.question[:30]}: {self.answer}"
+        choices_text = ', '.join([c.text for c in self.choices.all()])
+        return f"{self.user.login} -> {self.poll.question[:30]}: {choices_text}"
 
 
 class Complaints(models.Model):
@@ -116,7 +121,6 @@ class Complaints(models.Model):
         blank=True,
         verbose_name='Голос'
     )
-
     title = models.CharField(
         max_length=200,
         verbose_name='Заголовок жалобы'

@@ -7,6 +7,15 @@
         <h1 class="page-title">Список жалоб</h1>
         <div class="content-box">
             <p>Страница списка жалоб.</p>
+            <ul>
+                {% for complaint in Complaints %}
+                    <li>
+                        <a href="{% url 'complaint-details' poll.pk %}">{{ Complaints.title }}</a>
+                    </li>
+                {% empty %}
+                    <li>Пока нет жалоб.</li>
+                {% endfor %}
+            </ul>
         </div>
     </div>
 {% endblock %}
