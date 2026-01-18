@@ -147,8 +147,8 @@ def main(request):
 def profile(request):
     user = request.user
     created_polls = Poll.objects.filter(created_by = user).count() #Считаем количество голосований, которые создал юзер
-    poll_votes = PollVote.objects.filter(User = user).count() #Считаем количесство голосований, в которых юзер принимал участие
-    user_complaints = Complaints.objects.filter(User = user).count() #Считаем количество жалоб, которые юзер отправил
+    poll_votes = PollVote.objects.filter(user = user).count() #Считаем количесство голосований, в которых юзер принимал участие
+    user_complaints = Complaints.objects.filter(user = user).count() #Считаем количество жалоб, которые юзер отправил
     context = {
         'user': user,
         'created_polls': created_polls,
