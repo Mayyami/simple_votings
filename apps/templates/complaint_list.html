@@ -10,7 +10,8 @@
             <ul>
                 {% for complaint in Complaints %}
                     <li>
-                        <a href="{% url 'complaint-details' poll.pk %}">{{ Complaints.title }}</a>
+                        <!-- <a href="{% url 'complaint-details' poll.pk %}"></a> -->
+                            {{ Complaints.title }}
                     </li>
                 {% empty %}
                     <li>Пока нет жалоб.</li>

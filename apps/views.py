@@ -76,8 +76,9 @@ def voting_page(request, poll_id): # Просмотр страницы голо�
     participants_count = PollVote.objects.filter(poll=poll).count()  # Общее количество участников голосования
 
     user_vote_choices = [c.text for c in user_vote.choices.all()] if user_vote else []
+    total_votes = sum(votes_counts.values())
 
-    context = { # Контекст для рендеринга шаблона
+    context = {
         "user_data": {
             "id": request.user.user_id,
             "username": request.user.login,
@@ -97,6 +98,16 @@ def voting_page(request, poll_id): # Просмотр страницы голо�
             ],
             "has_voted": bool(user_vote),
             "user_vote": user_vote_choices,
+            "total_votes": sum(votes_counts.values()),  # Добавляем общее количество голосов
+            "options_with_percentage": [
+                {
+                    "id": i+1, 
+                    "text": choice, 
+                    "votes_count": votes_counts[choice],
+                    "percentage": round((votes_counts[choice] / total_votes * 100) if total_votes > 0 else 0, 1)
+                }
+                for i, choice in enumerate(choices_list)
+            ]
         }
     }
 
@@ -149,7 +160,7 @@ def main(request):
         max_poll = max(poll_votes_count, key=poll_votes_count.get) #Находим максимальное количество голосов и присваим переменной max_poll голосование связанное с этим количеством голосов
     else:
         max_poll = None #Если словарь пуст то max_poll ничему не равно
-    max_poll_id = Poll.poll_id.filter(poll = max_poll) #Находим id для голосования с максимальным количеством голосов
+    max_poll_id = max_poll.poll_id if max_poll else None #Находим id для голосования с максимальным количеством голосов
     context = {
         'max_poll_id' : max_poll_id,
         'max_poll' : max_poll
