@@ -10,7 +10,7 @@
             <ul>
                 {% for poll in Polls %}
                     <li>
-                        <a href="{% url 'vote-details' poll.pk %}">{{ poll.question }}</a>
+                        <a href="{% url 'vote-details' poll.pk %}" class="form-label">{{ poll.question }}</a>
                     </li>
                 {% empty %}
                     <li>Пока нет доступных голосований.</li>

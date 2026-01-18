@@ -8,11 +8,11 @@
         <div class="content-box">
             <form method="post">
                 {% csrf_token %}
-                <label for="title">Заголовок жалобы:</label>
-                <input type="text" name="title" id="title" required><br><br>
-                <label for="description">Описание жалобы:</label>
-                <textarea name="description" id="description" required></textarea><br><br>
-                <button type="submit">Создать жалобу</button>
+                <label for="title" class="form-label">Заголовок жалобы:</label>
+                <input type="text" name="title" id="title" class="form-input" required><br><br>
+                <label for="description" class="form-label">Описание жалобы:</label>
+                <textarea name="description" id="description" class="form-input" required></textarea><br><br>
+                <button type="submit" class="btn btn-primary">Создать жалобу</button>
             </form>
         </div>
     </div>
