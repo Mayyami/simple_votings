@@ -126,16 +126,16 @@ def complaint_list(request):
 
 
 def main(request):
-    polls = Poll.objects.all()
-    poll_votes_count = {}
+    polls = Poll.objects.all() #Получаем все голосования
+    poll_votes_count = {} #Создаём словарь, который будет хранить в себе голосование и связанное с ним количество голосований
     for poll in polls:
-        total_votes = PollVote.objects.filter(poll=poll).count()
-        poll_votes_count[poll] = total_votes
-    if poll_votes_count:
-        max_poll = max(poll_votes_count, key=poll_votes_count.get)
+        total_votes = PollVote.objects.filter(poll=poll).count() #Подсчитываем общее количество голосов для голосования
+        poll_votes_count[poll] = total_votes #И добавляем это голосование вместе с общем количеством голосов
+    if poll_votes_count: #Проверяем не пуст ли словарь с голосованиями
+        max_poll = max(poll_votes_count, key=poll_votes_count.get) #Находим максимальное количество голосов и присваим переменной max_poll голосование связанное с этим количеством голосов
     else:
-        max_poll = None
-    max_poll_id = Poll.poll_id.filter(poll = max_poll)
+        max_poll = None #Если словарь пуст то max_poll ничему не равно
+    max_poll_id = Poll.poll_id.filter(poll = max_poll) #Находим id для голосования с максимальным количеством голосов
     context = {
         'max_poll_id' : max_poll_id,
         'max_poll' : max_poll
