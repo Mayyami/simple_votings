@@ -149,7 +149,7 @@ def main(request):
         max_poll = max(poll_votes_count, key=poll_votes_count.get) #Находим максимальное количество голосов и присваим переменной max_poll голосование связанное с этим количеством голосов
     else:
         max_poll = None #Если словарь пуст то max_poll ничему не равно
-    max_poll_id = Poll.poll_id.filter(poll = max_poll) #Находим id для голосования с максимальным количеством голосов
+    max_poll_id = max_poll.poll_id if max_poll else None #Находим id для голосования с максимальным количеством голосов
     context = {
         'max_poll_id' : max_poll_id,
         'max_poll' : max_poll
