@@ -6,7 +6,31 @@
     <div class="content-section">
         <h1 class="page-title">Список жалоб</h1>
         <div class="content-box">
-            <p>Страница списка жалоб.</p>
+            {% if complaints %}
+                <ul class="complaints-list">
+                    {% for c in complaints %}
+                        <li class="complaint-item">
+                            <strong>{{ c.title }}</strong> —
+                            {{ c.description }}<br>
+                            От: {{ c.user.login }}
+                            {% if c.poll %}
+                                , по опросу: "{{ c.poll.question }}"
+                            {% endif %}
+                            <br>
+                            Статус:
+                            {% if c.is_resolved %}
+                                решена
+                            {% else %}
+                                не решена
+                            {% endif %}
+                            <br>
+                            Дата: {{ c.created_at }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Жалоб пока нет.</p>
+            {% endif %}
         </div>
     </div>
 {% endblock %}
