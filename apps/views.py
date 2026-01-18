@@ -126,7 +126,21 @@ def complaint_list(request):
 
 
 def main(request):
-    return render(request, "index.html")
+    polls = Poll.objects.all()
+    poll_votes_count = {}
+    for poll in polls:
+        total_votes = PollVote.objects.filter(poll=poll).count()
+        poll_votes_count[poll] = total_votes
+    if poll_votes_count:
+        max_poll = max(poll_votes_count, key=poll_votes_count.get)
+    else:
+        max_poll = None
+    max_poll_id = Poll.poll_id.filter(poll = max_poll)
+    context = {
+        'max_poll_id' : max_poll_id,
+        'max_poll' : max_poll
+        }
+    return render(request, 'index.html', context)
 
 
 @login_required
